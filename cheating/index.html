@@ -1,0 +1,121 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+    <title>AI Proctored Exam</title>
+</head>
+<body>
+
+<h1>AI Online Exam</h1>
+
+<!-- <button onclick="startExam()">Start Exam</button>
+
+<script>
+let examStarted = false;
+
+function startExam() {
+    fetch("http://127.0.0.1:8000/start-exam", {
+        method: "POST"
+    })
+    .then(() => {
+        examStarted = true;
+        alert("Exam Started");
+    });
+} -->
+
+<!-- 
+<h1>AI Online Exam</h1>
+
+<button onclick="startCamera()">Start Camera</button>
+<button onclick="stopCamera()">Stop Camera</button>
+
+<script>
+let cameraRunning = false;
+
+function startCamera() {
+    if (cameraRunning) return;
+
+    fetch("http://127.0.0.1:8000/start-exam", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ taskId: "exam123" })
+    })
+    .then(() => {
+        cameraRunning = true;
+        alert("📷 Camera Started");
+    });
+}
+
+function stopCamera() {
+    if (!cameraRunning) return;
+
+    fetch("http://127.0.0.1:8000/stop-exam", {
+        method: "POST"
+    })
+    .then(() => {
+        cameraRunning = false;
+        alert("🛑 Camera Stopped");
+    });
+}
+</script>
+ -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// TAB SWITCH DETECTION
+document.addEventListener("visibilitychange", () => {
+    if (document.hidden && examStarted) {
+        fetch("http://127.0.0.1:8000/tab-switch", {
+            method: "POST"
+        });
+    }
+});
+
+// CHECK TERMINATION
+setInterval(() => {
+    if (!examStarted) return;
+
+    fetch("http://127.0.0.1:8000/status")
+        .then(res => res.json())
+        .then(data => {
+            if (data.terminated) {
+                alert("Exam Terminated!");
+                examStarted = false;
+                window.close();
+            }
+        });
+}, 2000);
+</script>
+
+</body>
+</html> -->
